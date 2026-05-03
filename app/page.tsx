@@ -12,10 +12,8 @@ export default function Home() {
   const [input, setInput] = useState('');
   const [history, setHistory] = useState<HistoryItem[]>([]);
 
-  // URL API Backend Vercel milikmu
   const API_URL = 'https://tutam-sbd-backend.vercel.app/api/history';
 
-  // READ: Fetch data
   useEffect(() => {
     fetchHistory();
   }, []);
@@ -33,7 +31,6 @@ export default function Home() {
     try {
       const result = eval(input).toString();
       
-      // CREATE: Simpan ke database via Backend
       await axios.post(API_URL, {
         expression: input,
         result: result
@@ -46,7 +43,6 @@ export default function Home() {
     }
   };
 
-  // DELETE: Hapus riwayat
   const clearHistory = async () => {
     try {
       await axios.delete(API_URL);
@@ -58,7 +54,6 @@ export default function Home() {
 
   return (
     <div className="flex h-screen bg-gray-900 text-white items-center justify-center gap-8">
-      {/* Calculator Panel */}
       <div className="bg-gray-800 p-6 rounded-lg w-80 shadow-lg">
         <input 
           type="text" 
@@ -78,15 +73,14 @@ export default function Home() {
         </div>
       </div>
 
-      {/* History Panel */}
-      <div className="bg-gray-800 p-6 rounded-lg w-80 h-[450px] flex flex-col shadow-lg">
+      <div className="bg-gray-800 p-6 rounded-lg w-80 h-112.5 flex flex-col shadow-lg">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-xl font-semibold">History</h2>
           <button onClick={clearHistory} className="text-red-400 hover:text-red-300 text-sm">🗑️ Clear All</button>
         </div>
         <div className="flex-1 overflow-y-auto">
           {history.length === 0 ? (
-            <p className="text-gray-400 text-sm">Belum ada riwayat.</p>
+            <p className="text-gray-400 text-sm">No history.</p>
           ) : (
             history.map((item) => (
               <div key={item.id} className="mb-3 text-right border-b border-gray-700 pb-2">
